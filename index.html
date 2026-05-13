@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nemona Leta | የቤት ኪራይና አካራይ ኤጀንሲ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <i class="fas fa-home"></i> NL Nemona Leta
+        </div>
+        <div class="nav-menu" id="navMenu">
+            <a href="#home" class="nav-link">ዋና ገጽ</a>
+            <a href="#properties" class="nav-link">ቤቶች</a>
+            <a href="#register" class="nav-link">ምዝገባ</a>
+            <a href="#contact" class="nav-link">ግንኙነት</a>
+        </div>
+        <div class="nav-contact">
+            <i class="fas fa-phone"></i> +251913445026
+        </div>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>የህልምዎ ቤት በ Nemona Leta</h1>
+        <p>ምርጥ የቤት ኪራይና ሽያጭ አገልግሎት በአዲስ አበባ</p>
+        <button class="cta-button" onclick="document.getElementById('properties').scrollIntoView({behavior: 'smooth'})">ቤቶችን ይመልከቱ</button>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section">
+    <div class="container">
+        <h2>ለምን Nemona Leta ይምረጡ?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-search"></i>
+                <h3>ሰዋ ዝርዝር</h3>
+                <p>ሰፊ የቤት ምርጫ</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-handshake"></i>
+                <h3>አስተያየት</h3>
+                <p>ደቡብ ሌላ ምርጫ</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>ተወከመ</h3>
+                <p>ፋታ ለ እርስዎ</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-clock"></i>
+                <h3>ፈጣን 서비스</h3>
+                <p>24/7 ድጋፍ</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Properties Section -->
+<section class="properties-section" id="properties">
+    <div class="container">
+        <h2>የቅርብ ጊዜ ቤቶች</h2>
+        
+        <!-- Filter Controls -->
+        <div class="filter-controls">
+            <input type="text" id="searchInput" placeholder="ስሙን ይፈልጉ..." class="search-input">
+            <select id="priceFilter" class="filter-select">
+                <option value="">ሁሉም ዋጋ</option>
+                <option value="0-30000">ዝቅተኛ (0 - 30,000 ETB)</option>
+                <option value="30000-50000">መካከለኛ (30,000 - 50,000 ETB)</option>
+                <option value="50000-100000">ከፍተኛ (50,000 - 100,000 ETB)</option>
+            </select>
+            <select id="typeFilter" class="filter-select">
+                <option value="">ሁሉም ዓይነ��ች</option>
+                <option value="apartment">አፓርታማ</option>
+                <option value="villa">ቪላ</option>
+                <option value="office">ቢሮ</option>
+                <option value="land">መሬት</option>
+            </select>
+        </div>
+
+        <!-- Properties Grid -->
+        <div class="properties-grid" id="propertiesGrid">
+            <!-- Properties will be loaded here by JavaScript -->
+        </div>
+    </div>
+</section>
+
+<!-- Registration Section -->
+<section class="register-section" id="register">
+    <div class="container">
+        <h2>ቤት ማስመዝገቢያ (ለደንበኞች)</h2>
+        <div class="form-container">
+            <form id="websiteForm" class="contact-form">
+                <div class="form-group">
+                    <label for="fullName">ሙሉ ስም *</label>
+                    <input type="text" id="fullName" placeholder="ሙሉ ስምዎ" required>
+                    <span class="error-message" id="nameError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="phone">ስልክ ቁጥር *</label>
+                    <input type="tel" id="phone" placeholder="ስልክ ቁጥር" required>
+                    <span class="error-message" id="phoneError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="email">ኢሜይል</label>
+                    <input type="email" id="email" placeholder="ኢሜይልዎ">
+                </div>
+                <div class="form-group">
+                    <label for="propertyType">ቤቱ ዓይነት *</label>
+                    <select id="propertyType" required>
+                        <option value="">ምረጥ...</option>
+                        <option value="apartment">አፓርታማ</option>
+                        <option value="villa">ቪላ</option>
+                        <option value="office">ቢሮ</option>
+                        <option value="land">መሬት</option>
+                        <option value="other">ሌላ</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="location">ሥፍራ *</label>
+                    <input type="text" id="location" placeholder="ሥፍራ (ወረዳ/ዓከባቢ)" required>
+                </div>
+                <div class="form-group">
+                    <label for="price">ዋጋ (ETB) *</label>
+                    <input type="number" id="price" placeholder="ዋጋ" required>
+                </div>
+                <div class="form-group">
+                    <label for="description">የቤቱን ዝርዝር መረጃ *</label>
+                    <textarea id="description" placeholder="የቤቱን ዝርዝር መረጃ እዚህ ይጻፉ..." required></textarea>
+                    <span class="error-message" id="descError"></span>
+                </div>
+                <button type="submit" class="submit-btn">መረጃውን ይላኩ</button>
+                <span class="form-message" id="formMessage"></span>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section" id="contact">
+    <div class="container">
+        <h2>ሙያተኛ ምክር</h2>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <i class="fas fa-phone"></i>
+                <h3>ስልክ</h3>
+                <p><a href="tel:+251913445026">+251913445026</a></p>
+            </div>
+            <div class="contact-card">
+                <i class="fas fa-comments"></i>
+                <h3>ዋትስአፕ</h3>
+                <p><a href="https://wa.me/251917648933" target="_blank">+251917648933</a></p>
+            </div>
+            <div class="contact-card">
+                <i class="fas fa-envelope"></i>
+                <h3>ኢሜይል</h3>
+                <p><a href="mailto:nemona.leta@gmail.com">nemona.leta@gmail.com</a></p>
+            </div>
+            <div class="contact-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>ሥፍራ</h3>
+                <p>አዲስ አበባ, ኢትዮጵያ</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>ሙያተኛ ምክር</h4>
+                <p>ቴሌብር: <a href="tel:+251913445026">0913445026</a></p>
+                <p>ዋትስአፕ: <a href="https://wa.me/251917648933">0917648933</a></p>
+            </div>
+            <div class="footer-section">
+                <h4>ባንክ ማስተላለፍ</h4>
+                <p>ባንክ አካውንት: 1000212038141</p>
+                <p>ስሙ: Nemona Leta</p>
+            </div>
+            <div class="footer-section">
+                <h4>ደኅንነት</h4>
+                <p>ሁሉም ግንኙነት ውሂብ ተጠብቅ ይሆናል</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Nemona Leta. ሁሉም መብቶች የተጠበቁ ናቸው።</p>
+        </div>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
